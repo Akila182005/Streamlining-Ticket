@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Support Ticket Assignment</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 40px;
+      background-color: #f4f4f4;
+    }
+
+    h1 {
+      color: #333;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: #fff;
+      box-shadow: 0 0 5px rgba(0,0,0,0.1);
+    }
+
+    th, td {
+      padding: 12px;
+      text-align: left;
+      border-bottom: 1px solid #ccc;
+    }
+
+    select, button {
+      padding: 6px 10px;
+      font-size: 14px;
+    }
+
+    .assigned {
+      color: green;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Support Ticket Assignment</h1>
+
+  <table id="ticketTable">
+    <thead>
+      <tr>
+        <th>Ticket ID</th>
+        <th>Issue</th>
+        <th>Assign to</th>
+        <th>Status</th>
+      </tr>
+    </thead>
+    <tbody>
+      <!-- Ticket rows will be inserted here -->
+    </tbody>
+  </table>
+
+  <script>
+    // Sample tickets and agents
+    const tickets = [
+      { id: 'TKT1001', issue: 'Login not working', assignedTo: '', status: 'Unassigned' },
+      { id: 'TKT1002', issue: 'Email not syncing', assignedTo: '', status: 'Unassigned' },
+      { id: 'TKT1003', issue: 'Error in dashboard', assignedTo: '', status: 'Unassigned' }
+    ];
+
+    const agents = ['Alice', 'Bob', 'Charlie'];
+
+    const tableBody = document.querySelector('#ticketTable tbody');
+
+    function renderTable() {
+      tableBody.innerHTML = '';
+
+      tickets.forEach((ticket, index) => {
+        const row = document.createElement('tr');
+
+        row.innerHTML = `
+          <td>${ticket.id}</td>
+          <td>${ticket.issue}</td>
+          <td>
+            <select id="agentSelect-${index}">
+              <option value="">-- Select Agent --</option>
+              ${agents.map(agent => `<option value="${agent}">${agent}</option>`).join('')}
+            </select>
+            <button onclick="assignAgent(${index})">Assign</button>
+          </td>
+          <td class="${ticket.assignedTo ? 'assigned' : ''}">
+            ${ticket.assignedTo ? `Assigned to ${ticket.assignedTo}` : 'Unassigned'}
+          </td>
+        `;
+
+        tableBody.appendChild(row);
+      });
+    }
+
+    function assignAgent(index) {
+      const select = document.getElementById(`agentSelect-${index}`);
+      const agentName = select.value;
+
+      if (agentName) {
+        tickets[index].assignedTo = agentName;
+        tickets[index].status = 'Assigned';
+        renderTable();
+      } else {
+        alert('Please select an agent before assigning.');
+      }
+    }
+
+    renderTable();
+  </script>
+
+</body>
+</html>
